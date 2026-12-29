@@ -1,0 +1,262 @@
+{
+  "robot": "xcbot_v14",
+  "verified_on_hardware": false,
+  "frame": "Neutral ankle XYZ, mm. STL units are metres. Cranks translated to nominal A without rotation.",
+  "method": "Least squares on unique vertices. A uses the XZ inner lip circle at the outer flange face Y. B and C use the exposed spherical surfaces. Residuals are radial distances to the fit.",
+  "precision": "Nominal centers rounded to 0.01 mm. Fit residuals describe STL tessellation only.",
+  "partition": "Original shank triangles split at |Y|=24 mm. Opposite annular caps close R13 to R30 seams.",
+  "rod_check": "Triangle bounding boxes at Z=80 mm, X<-45 mm, outward Y>30 mm. Foot lies below that plane.",
+  "urdf_sha256": "2832f6a90ba95446edfa55f2473b3cade23b152447ee027a8d6abc1b3fc284de",
+  "source_sha256": {
+    "left_ankle_pitch_link.STL": "079968290144000a7a4bf6788874bdb1363c0147fe0287431252b7dc8275746a",
+    "left_ankle_roll_link.STL": "b9858fe8e481989e5092567faeb735c1974c974556d6cb74632c78f84d275d27",
+    "left_knee_link.STL": "151cb0a6d6ca25d49645ff850a77db2039bb53996a9d501046960a5b34dfa57a",
+    "right_ankle_pitch_link.STL": "a14feeebaebb1f969bef4d3d4f2699daff383be4283cd6637c6bdf665cb03f87",
+    "right_ankle_roll_link.STL": "9594b00df9aed8ba62df17edcabc3863211654520e47b83f99c319f111bf4828",
+    "right_knee_link.STL": "50a3cb5ef86fb815b89c91a0f0996a4262572f340215a2f1995c126c6f795a3d"
+  },
+  "files_sha256": {
+    "left_ankle_pitch_link.STL": "079968290144000a7a4bf6788874bdb1363c0147fe0287431252b7dc8275746a",
+    "left_ankle_roll_link.STL": "b9858fe8e481989e5092567faeb735c1974c974556d6cb74632c78f84d275d27",
+    "left_knee_link.STL": "1d873b2c027b0b06e57ff70c20ce541f146f4f0dfacdcf5b07452fa76839e6f4",
+    "left_lower_crank.STL": "a335b7528743a1f13ca707675b76b024f4e6587fc3bc946ab5960849903e8584",
+    "left_upper_crank.STL": "cec8800200fb68ab66ac12f92e5eca5517cf6ac037d1c481270ab5066eb63a86",
+    "right_ankle_pitch_link.STL": "a14feeebaebb1f969bef4d3d4f2699daff383be4283cd6637c6bdf665cb03f87",
+    "right_ankle_roll_link.STL": "9594b00df9aed8ba62df17edcabc3863211654520e47b83f99c319f111bf4828",
+    "right_knee_link.STL": "add96bac65652d57c3b3b0f60bd12036b6419709a7e5bb81fbd91520cf68f473",
+    "right_lower_crank.STL": "18c4bf763a962179bd27fcd75f095d4bdbd2b8ee13ad5c789db1a79990c3d9ae",
+    "right_upper_crank.STL": "abd2df8d46826a99218ec0a39a2f04ade73584a7ea514d3da5abb17dcd8e5600"
+  },
+  "sides": {
+    "left": {
+      "source_knee_triangles": 156914,
+      "ankle_in_knee_m": [
+        0.0,
+        0.0,
+        -0.40568
+      ],
+      "upper": {
+        "A": {
+          "vertices": 12,
+          "radius_mm": 13.50000019,
+          "rms_mm": 5.2e-06,
+          "max_abs_mm": 1.239e-05,
+          "center_mm": [
+            -2.99999785,
+            -43.00000146,
+            276.6799956
+          ],
+          "nominal_mm": [
+            -3.0,
+            -43.0,
+            276.68
+          ]
+        },
+        "B": {
+          "vertices": 77,
+          "radius_mm": 4.76250104,
+          "rms_mm": 4.67e-06,
+          "max_abs_mm": 1.254e-05,
+          "center_mm": [
+            -57.99999965,
+            -52.99999907,
+            276.67993495
+          ],
+          "nominal_mm": [
+            -58.0,
+            -53.0,
+            276.68
+          ]
+        },
+        "C": {
+          "vertices": 77,
+          "radius_mm": 4.76249995,
+          "rms_mm": 1.08e-06,
+          "max_abs_mm": 2.77e-06,
+          "center_mm": [
+            -55.00000092,
+            -37.49999906,
+            1.8e-07
+          ],
+          "nominal_mm": [
+            -55.0,
+            -37.5,
+            0.0
+          ]
+        },
+        "moved_triangles": 2618,
+        "cap_triangles": 28,
+        "rear_corridor_crossings_at_z80_mm": 0
+      },
+      "lower": {
+        "A": {
+          "vertices": 12,
+          "radius_mm": 13.49999879,
+          "rms_mm": 4.22e-06,
+          "max_abs_mm": 7.93e-06,
+          "center_mm": [
+            -5.99999909,
+            43.00000146,
+            163.68000205
+          ],
+          "nominal_mm": [
+            -6.0,
+            43.0,
+            163.68
+          ]
+        },
+        "B": {
+          "vertices": 77,
+          "radius_mm": 4.76250084,
+          "rms_mm": 2.7e-06,
+          "max_abs_mm": 6.37e-06,
+          "center_mm": [
+            -60.99999984,
+            52.99999949,
+            163.67828373
+          ],
+          "nominal_mm": [
+            -61.0,
+            53.0,
+            163.68
+          ]
+        },
+        "C": {
+          "vertices": 77,
+          "radius_mm": 4.76250016,
+          "rms_mm": 1.08e-06,
+          "max_abs_mm": 2.47e-06,
+          "center_mm": [
+            -54.99999966,
+            37.49999926,
+            1.9e-07
+          ],
+          "nominal_mm": [
+            -55.0,
+            37.5,
+            0.0
+          ]
+        },
+        "moved_triangles": 2632,
+        "cap_triangles": 28,
+        "rear_corridor_crossings_at_z80_mm": 0
+      },
+      "retained_knee_triangles_before_caps": 151664
+    },
+    "right": {
+      "source_knee_triangles": 156036,
+      "ankle_in_knee_m": [
+        0.0,
+        0.0,
+        -0.40568
+      ],
+      "upper": {
+        "A": {
+          "vertices": 12,
+          "radius_mm": 13.50000019,
+          "rms_mm": 5.2e-06,
+          "max_abs_mm": 1.239e-05,
+          "center_mm": [
+            -2.99999785,
+            43.00000146,
+            276.6799956
+          ],
+          "nominal_mm": [
+            -3.0,
+            43.0,
+            276.68
+          ]
+        },
+        "B": {
+          "vertices": 77,
+          "radius_mm": 4.76250052,
+          "rms_mm": 4.06e-06,
+          "max_abs_mm": 1.294e-05,
+          "center_mm": [
+            -57.9999997,
+            52.99999867,
+            276.67993392
+          ],
+          "nominal_mm": [
+            -58.0,
+            53.0,
+            276.68
+          ]
+        },
+        "C": {
+          "vertices": 77,
+          "radius_mm": 4.76250016,
+          "rms_mm": 1.08e-06,
+          "max_abs_mm": 2.47e-06,
+          "center_mm": [
+            -54.99999966,
+            37.49999926,
+            1.9e-07
+          ],
+          "nominal_mm": [
+            -55.0,
+            37.5,
+            0.0
+          ]
+        },
+        "moved_triangles": 2630,
+        "cap_triangles": 28,
+        "rear_corridor_crossings_at_z80_mm": 0
+      },
+      "lower": {
+        "A": {
+          "vertices": 12,
+          "radius_mm": 13.49999879,
+          "rms_mm": 4.22e-06,
+          "max_abs_mm": 7.93e-06,
+          "center_mm": [
+            -5.99999909,
+            -43.00000146,
+            163.68000205
+          ],
+          "nominal_mm": [
+            -6.0,
+            -43.0,
+            163.68
+          ]
+        },
+        "B": {
+          "vertices": 77,
+          "radius_mm": 4.76249991,
+          "rms_mm": 2.43e-06,
+          "max_abs_mm": 6.17e-06,
+          "center_mm": [
+            -61.00000029,
+            -52.9999992,
+            163.67828437
+          ],
+          "nominal_mm": [
+            -61.0,
+            -53.0,
+            163.68
+          ]
+        },
+        "C": {
+          "vertices": 77,
+          "radius_mm": 4.76249995,
+          "rms_mm": 1.08e-06,
+          "max_abs_mm": 2.77e-06,
+          "center_mm": [
+            -55.00000092,
+            -37.49999906,
+            1.8e-07
+          ],
+          "nominal_mm": [
+            -55.0,
+            -37.5,
+            0.0
+          ]
+        },
+        "moved_triangles": 2624,
+        "cap_triangles": 28,
+        "rear_corridor_crossings_at_z80_mm": 0
+      },
+      "retained_knee_triangles_before_caps": 150782
+    }
+  }
+}

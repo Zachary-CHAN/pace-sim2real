@@ -1,0 +1,26 @@
+{
+  "model": "xcbot_v14",
+  "fixed_joints": [
+    "head_roll_joint",
+    "head_pitch_joint",
+    "head_yaw_joint"
+  ],
+  "excluded_links": [
+    "d435i_in_head",
+    "d435i_in_torso",
+    "imu_in_pelvis",
+    "imu_in_torso",
+    "mid360_in_torso"
+  ],
+  "source_sha256": {
+    "XCBOT/xcbot_v14.urdf": "2832f6a90ba95446edfa55f2473b3cade23b152447ee027a8d6abc1b3fc284de",
+    "mjlab_research/src/mjlab/asset_zoo/robots/hnu_r1/hnu_r1_constants.py": "880d9dcbb4939acb8e8165948d5501f0e7dbe84a5f0d48aba0d70c6c1d79e5cd",
+    "mjlab_research/src/mjlab/asset_zoo/robots/hnu_r1/xmls/hnu_r1.xml": "b41dc4a894f54514eb39f04f66094b2061599c2a4e10f2d5953a3510b8f7368e"
+  },
+  "files_sha256": {
+    "xcbot_v14.urdf": "2832f6a90ba95446edfa55f2473b3cade23b152447ee027a8d6abc1b3fc284de",
+    "actuators.json": "c26ccb1f1264626a47b70b574bc5b93ebbfadf5f0f672c5ed4944d8a0524757f",
+    "default_pose.json": "c1c976f225e019b661bffdd252035f120f8ef21a1997488b48daf978c2e6b0a4"
+  },
+  "display_sha256": "ef448af34f6a6efcc4ae9edeeece8bc2cb0ad369955df6eff91636b3d215e37a"
+}

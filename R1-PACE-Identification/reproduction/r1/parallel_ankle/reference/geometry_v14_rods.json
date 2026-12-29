@@ -1,0 +1,18 @@
+{
+  "name": "XCBOT V14 55 mm cranks and 277 / 164.5 mm rods (unverified assembly)",
+  "verified_for_r1": false,
+  "units": "m, rad, N m",
+  "joint_order": ["pitch", "roll"],
+  "motor_order": ["upper", "lower"],
+  "rotation": "Ry(pitch) @ Rx(roll)",
+  "left_A": [[-0.003, -0.053, 0.27668], [-0.006, 0.053, 0.16368]],
+  "left_B0": [[-0.057999845714994, -0.053, 0.276549725954820], [-0.060999995671913, 0.053, 0.163658180522506]],
+  "left_C0": [[-0.055, -0.0375, 0.0], [-0.055, 0.0375, 0.0]],
+  "rod_lengths_m": [0.277, 0.1645],
+  "motor_directions": {"left": [-1, 1], "right": [1, -1]},
+  "right_mirror": [1, -1, 1],
+  "joint_limits_rad": [[-0.8, 0.8], [-0.8, 0.8]],
+  "motor_limits_rad": null,
+  "max_jacobian_condition": 10000,
+  "source": "V14 shaft lines and foot ball centers, supplied ball-to-ball lengths. A.y = B.y. B0 includes the crank phase needed to close at zero pitch and roll. Motor zero at this assembly is assumed, not measured. See tools/check_ankle_rods.py."
+}

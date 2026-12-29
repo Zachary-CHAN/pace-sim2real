@@ -1,0 +1,32 @@
+{
+  "archive": "Parallel_Ankle_Project.zip",
+  "archive_sha256": "971cc1302db023ccf6bfbf992f6517b25940ce2b1edd5e9b8876ff9ffda606ff",
+  "archive_sources_sha256": {
+    "CustomParallelAnkle.cpp": "6d458d8b86b2c6a1cafadbde6b0c2fe50b882d926bf18c6c4b0f5e936f8c1c50",
+    "CustomParallelAnkle.hpp": "3c7a844bb329a2b44b1f928575959a03d66101b4cf64ce13d7e6e57e831fc9be"
+  },
+  "archive_lower_axis_x_m": 0.006,
+  "archive_geometry_sha256": "74d3803063bb964f0913337f87e8c7df13c3dd4c54c7f3c29b211d47b0b1ec9f",
+  "previous_geometry_sha256": "a96dbb86f9ebb3ca8387713efb2b753c1a54793a7ea7a3ff418d5edad49f0e55",
+  "v14_rods_geometry_sha256": "49816cf4056fc0a0c87280e7e2030d3d27893519053a946247646cd030c2c47f",
+  "current_reference": {
+    "source": "CustomParallelAnkle_torque_fixed.cpp",
+    "sha256": "3017b21921148239a971a54b335b6b1351b312116dc6b6d5a05a1a997ceaf2a5",
+    "right_A_m": [[-0.003, 0.051, 0.27668], [-0.006, -0.051, 0.16368]],
+    "right_C0_m": [[-0.058, 0.0355, 0.0], [-0.061, -0.0355, 0.0]],
+    "lower_axis_x_m": -0.006,
+    "crank_radius_m": 0.055,
+    "rod_lengths_m": [0.277, 0.1645],
+    "changes": [
+      "Use 71 mm lateral spacing between foot ball centers, at X = -58 and -61 mm. Place A at the crank ball Y coordinate (+/-51 mm). Mirror Y for the left ankle.",
+      "Compute B0 from the 55 mm crank circle and supplied rod length at zero pitch and roll.",
+      "Fix the inverse branch at assembly, solve both rod closures for forward kinematics and reject invalid states.",
+      "Use motor torque in p_to_s when computing joint torque."
+    ]
+  },
+  "geometry_verified_for_r1": false,
+  "user_confirmation": "已确认采用方案二更新模型。实机装配和电机零偏仍待核验。",
+  "paper_doi": "10.1115/1.4040886",
+  "paper_url": "https://www.researchgate.net/profile/Chengxu-Zhou/publication/326528067_On_the_Comprehensive_Kinematics_Analysis_of_a_Humanoid_Parallel_Ankle_Mechanism/links/5b5ad200aca272a2d66d053b/On-the-Comprehensive-Kinematics-Analysis-of-a-Humanoid-Parallel-Ankle-Mechanism.pdf",
+  "note": "The ZIP digest is historical. cpp-check verifies the local source files and recompiles both probes. The archived +6 mm implementation is a regression control only."
+}

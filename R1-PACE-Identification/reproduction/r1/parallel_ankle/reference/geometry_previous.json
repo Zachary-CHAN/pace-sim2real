@@ -1,0 +1,17 @@
+{
+  "name": "CustomParallelAnkle with XCBOT V14 lower motor axis X correction",
+  "verified_for_r1": false,
+  "units": "m, rad, N m",
+  "joint_order": ["pitch", "roll"],
+  "motor_order": ["upper", "lower"],
+  "rotation": "Ry(pitch) @ Rx(roll)",
+  "left_A": [[-0.003, -0.043, 0.27668], [-0.006, 0.043, 0.16368]],
+  "left_B0": [[-0.05764, -0.053, 0.27637], [-0.06089, 0.053, 0.16341]],
+  "left_C0": [[-0.05464, -0.03748, 0.0], [-0.05464, 0.03748, 0.0]],
+  "motor_directions": {"left": [-1, 1], "right": [1, -1]},
+  "right_mirror": [1, -1, 1],
+  "joint_limits_rad": [[-0.8, 0.8], [-0.8, 0.8]],
+  "motor_limits_rad": null,
+  "max_jacobian_condition": 10000,
+  "source": "CustomParallelAnkle.cpp from Parallel_Ankle_Project.zip with lower A.x corrected from +6 mm to -6 mm per XCBOT V14 mesh_fit.json. Dimensions await hardware calibration."
+}

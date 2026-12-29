@@ -1,0 +1,21 @@
+{
+  "description": "Explicit nominal simulation assumptions, not supplied by the kinematics archive or identified motor parameters",
+  "physics_dt_s": 0.0005,
+  "sample_dt_s": 0.0025,
+  "crank_mass_kg": 0.08,
+  "rod_mass_kg": 0.12,
+  "crank_radius_m": 0.009,
+  "rod_radius_m": 0.006,
+  "motor_armature_kg_m2": 0.001,
+  "motor_viscous_damping_Nm_s_rad": 0.03,
+  "motor_coulomb_friction_Nm": 0.005,
+  "ball_joint_damping_Nm_s_rad": 0.0001,
+  "motor_kp_Nm_rad": 180.0,
+  "motor_kd_Nm_s_rad": 5.0,
+  "motor_effort_limit_Nm": 80.0,
+  "connect_time_constant_s": 0.003,
+  "connect_damping_ratio": 1.0,
+  "connect_solimp": [0.9999, 0.9999, 0.001],
+  "collision_enabled": false,
+  "elasticity_and_backlash": "Not included; rigid links and finite numerical constraint compliance"
+}

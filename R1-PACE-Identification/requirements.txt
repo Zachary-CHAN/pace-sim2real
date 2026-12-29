@@ -1,0 +1,5 @@
+# XCBOT V14, Python 3.13. CMA-ES is vendored in reproduction/r1/deps.
+mujoco==3.16.0
+numpy==2.4.2
+matplotlib==3.10.8
+pillow==13.0.0
