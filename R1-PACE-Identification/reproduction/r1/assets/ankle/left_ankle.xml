@@ -1,0 +1,75 @@
+<mujoco model="xcbot_v14_left_ankle">
+  <compiler angle="radian"/>
+
+  <option gravity="0 0 0"/>
+
+  <asset>
+    <mesh name="left_knee_link" file="meshes/left_knee_link.STL"/>
+    <mesh name="left_ankle_pitch_link" file="meshes/left_ankle_pitch_link.STL"/>
+    <mesh name="left_ankle_roll_link" file="meshes/left_ankle_roll_link.STL"/>
+    <mesh name="left_upper_crank" file="meshes/left_upper_crank.STL"/>
+    <mesh name="left_lower_crank" file="meshes/left_lower_crank.STL"/>
+  </asset>
+
+  <worldbody>
+    <body name="left_knee_link">
+      <inertial pos="-0.0011063 -0.0016669 -0.1511" quat="0.70542 0.0213691 0.00452616 0.708453" mass="5.1053" diaginertia="0.0685573 0.0655306 0.00777209"/>
+      <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.89804 0.91765 0.92941 1" density="0" mesh="left_knee_link"/>
+      <body name="left_ankle_pitch_link" pos="0 0 -0.40568">
+        <inertial pos="6.3903e-10 6.3903e-10 -2.1575e-10" quat="0.5 0.5 -0.5 0.5" mass="0.41416" diaginertia="0.00018021 0.00010731 0.00010731"/>
+        <joint name="left_ankle_pitch_joint" range="-0.8 0.8" actuatorfrcrange="-90 90" axis="0 1 0"/>
+        <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.65098 0.61961 0.58824 1" density="0" mesh="left_ankle_pitch_link"/>
+        <body name="left_ankle_roll_link">
+          <inertial pos="0.030567 0.0003728 -0.066306" quat="0.00550502 0.758794 0.00315833 0.6513" mass="1.8904" diaginertia="0.00776119 0.00754177 0.00177694"/>
+          <joint name="left_ankle_roll_joint" range="-0.8 0.8" actuatorfrcrange="-90 90" axis="1 0 0"/>
+          <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.89804 0.91765 0.92941 1" density="0" mesh="left_ankle_roll_link"/>
+          <body name="left_upper_foot_tip" pos="-0.055 -0.0375 0">
+            <inertial pos="0 0 0" mass="0" diaginertia="0 0 0"/>
+          </body>
+          <body name="left_lower_foot_tip" pos="-0.055 0.0375 0">
+            <inertial pos="0 0 0" mass="0" diaginertia="0 0 0"/>
+          </body>
+        </body>
+      </body>
+      <body name="left_upper_crank" pos="-0.003 -0.043 -0.129">
+        <inertial pos="-0.0275 -0.005 0" quat="0.453077 0.453077 0.542882 0.542882" mass="0.08" diaginertia="2.24533e-05 2.24533e-05 3.24e-06"/>
+        <joint name="left_upper_motor" axis="0 -1 0"/>
+        <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.03 0.63 0.6 1" density="0" mesh="left_upper_crank"/>
+        <body name="left_upper_swivel" pos="-0.055 -0.01 0">
+          <inertial pos="0 0 0" mass="0.001" diaginertia="1e-08 1e-08 1e-08"/>
+          <joint name="left_upper_swing_x" axis="1 0 0"/>
+          <body name="left_upper_rod">
+            <inertial pos="0.0015 0.00775 -0.13834" quat="0.999594 0.0279774 -0.00541058 -0.000151435" mass="0.119" diaginertia="0.000762682 0.000762682 2.142e-06"/>
+            <joint name="left_upper_swing_y" axis="0 1 0"/>
+            <geom size="0.006 0.138565" pos="0.0015 0.00775 -0.13834" quat="0.0219808 -0.636129 0.771056 0.0181343" type="cylinder" contype="0" conaffinity="0" group="1" rgba="0.03 0.63 0.6 1" density="0"/>
+            <body name="left_upper_rod_tip" pos="0.003 0.0155 -0.27668">
+              <inertial pos="0 0 0" mass="0" diaginertia="0 0 0"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="left_lower_crank" pos="-0.006 0.043 -0.242">
+        <inertial pos="-0.0275 0.005 0" quat="0.542882 0.542882 0.453077 0.453077" mass="0.08" diaginertia="2.24533e-05 2.24533e-05 3.24e-06"/>
+        <joint name="left_lower_motor" axis="0 1 0"/>
+        <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.98 0.4 0.08 1" density="0" mesh="left_lower_crank"/>
+        <body name="left_lower_swivel" pos="-0.055 0.01 0">
+          <inertial pos="0 0 0" mass="0.001" diaginertia="1e-08 1e-08 1e-08"/>
+          <joint name="left_lower_swing_x" axis="1 0 0"/>
+          <body name="left_lower_rod">
+            <inertial pos="0.003 -0.00775 -0.08184" quat="0.99872 -0.0471823 -0.0182174 0.000860641" mass="0.119" diaginertia="0.000269489 0.000269489 2.142e-06"/>
+            <joint name="left_lower_swing_y" axis="0 1 0"/>
+            <geom size="0.006 0.0822609" pos="0.003 -0.00775 -0.08184" quat="0.0417222 0.564522 0.823867 -0.0285885" type="cylinder" contype="0" conaffinity="0" group="1" rgba="0.98 0.4 0.08 1" density="0"/>
+            <body name="left_lower_rod_tip" pos="0.006 -0.0155 -0.16368">
+              <inertial pos="0 0 0" mass="0" diaginertia="0 0 0"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <equality>
+    <connect name="left_upper_closure" body1="left_upper_rod_tip" body2="left_upper_foot_tip" anchor="0 0 0"/>
+    <connect name="left_lower_closure" body1="left_lower_rod_tip" body2="left_lower_foot_tip" anchor="0 0 0"/>
+  </equality>
+</mujoco>

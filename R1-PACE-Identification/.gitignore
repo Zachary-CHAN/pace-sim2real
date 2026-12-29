@@ -1,0 +1,37 @@
+# 本地环境、密钥和缓存
+__pycache__/
+*.py[cod]
+.venv/
+/.vscode/
+venv/
+.env
+.env.*
+!.env.example
+.aws/
+.codex/
+.agents/
+*.pem
+*.key
+# 大型数据、权重、视频与旧归档
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.mp4
+*.avi
+*.mov
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.log
+
+/data/
+/output/
+/tmp/
+/reproduction/r1/results/
+.ruff_cache/
+.pytest_cache/
+.venv-bullet/

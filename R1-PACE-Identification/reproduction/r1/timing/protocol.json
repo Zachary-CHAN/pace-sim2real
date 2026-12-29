@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-15",
+  "cases": ["symmetric_fast", "asymmetric", "queue_added", "drift_bounded", "drift_ignored_counterexample", "clock_jump", "timestamp_resolution"],
+  "seed_base": 12410000,
+  "sync_count": 80,
+  "event_count": 40,
+  "reference_s": 0.5,
+  "max_width_ms": 2.5,
+  "source_reference": "https://www.rfc-editor.org/rfc/rfc5905.html#section-8",
+  "method": "Four-timestamp roles and classic midpoint/roundtrip from RFC5905; conservative interval intersection is local derivation using nonnegative transport, stated timestamp error and bounded clock drift. Not complete NTP.",
+  "scope": "Synthetic timestamp generator only,zero new robot-physics/PPO/CMA/control trials. Truth separate and used only for coverage audit. Algorithm sees timestamp logs and externally stated error bounds,not truth or motion.",
+  "validation": "All valid cases satisfying stated assumptions must cover per-stage true delays for every cycle. Clock jump should invalidate intersection. Unmodeled drift is a deliberate violated-assumption counterexample,not a passing coverage case.",
+  "precision_gate": "Both reference clock interval and all per-stage intervals <=2.5ms width; computational readiness only,not proof assumptions/hardware calibration.",
+  "limitations": ["No real R1 time logs", "Software apply timestamp is not motor current or mechanical response delay", "Unknown or exceeded drift/error bounds void coverage", "Intervals are deterministic bounds,not95percent confidence intervals"]
+}

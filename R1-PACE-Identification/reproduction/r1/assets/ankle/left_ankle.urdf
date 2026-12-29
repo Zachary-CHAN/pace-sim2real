@@ -1,0 +1,242 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="xcbot_v14_left_ankle">
+  <!-- Kinematic tree. Join each *_rod_tip to *_foot_tip in the companion MJCF. -->
+  <!-- Added rotating link inertias are illustrative. No hardware calibration. -->
+  <mujoco>
+    <compiler strippath="false" discardvisual="false" fusestatic="false" balanceinertia="true" />
+  </mujoco>
+  <link name="left_knee_link">
+    <inertial>
+      <origin xyz="-0.0011063 -0.0016669 -0.1511" rpy="0 0 0" />
+      <mass value="5.1053" />
+      <inertia ixx="0.065453" ixy="3.8606E-05" ixz="-0.0021159" iyy="0.068523" iyz="0.0014419" izz="0.007884" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_knee_link.STL" />
+      </geometry>
+      <material name="left_knee_link_color">
+        <color rgba="0.89804 0.91765 0.92941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_knee_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_ankle_pitch_link">
+    <inertial>
+      <origin xyz="6.3903E-10 6.3903E-10 -2.1575E-10" rpy="0 0 0" />
+      <mass value="0.41416" />
+      <inertia ixx="0.00010731" ixy="1.8625E-19" ixz="-3.1726E-19" iyy="0.00010731" iyz="4.5238E-19" izz="0.00018021" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_ankle_pitch_link.STL" />
+      </geometry>
+      <material name="left_ankle_pitch_link_color">
+        <color rgba="0.65098 0.61961 0.58824 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_ankle_pitch_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_ankle_roll_link">
+    <inertial>
+      <origin xyz="0.030567 0.0003728 -0.066306" rpy="0 0 0" />
+      <mass value="1.8904" />
+      <inertia ixx="0.0019145" ixy="2.456E-05" ixz="0.00089647" iyy="0.0075417" iyz="-1.1102E-06" izz="0.0076237" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_ankle_roll_link.STL" />
+      </geometry>
+      <material name="left_ankle_roll_link_color">
+        <color rgba="0.89804 0.91765 0.92941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_ankle_roll_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_ankle_pitch_joint" type="revolute">
+    <origin xyz="0 0 -0.40568" rpy="0 0 0" />
+    <parent link="left_knee_link" />
+    <child link="left_ankle_pitch_link" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.8" upper="0.8" effort="90" velocity="154" />
+  </joint>
+  <joint name="left_ankle_roll_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="left_ankle_pitch_link" />
+    <child link="left_ankle_roll_link" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.8" upper="0.8" effort="90" velocity="154" />
+  </joint>
+  <link name="left_upper_crank">
+    <inertial>
+      <origin xyz="-0.0275 -0.005 0" />
+      <mass value="0.08" />
+      <inertia ixx="3.8548266666667e-06" ixy="-3.3815466666667e-06" ixz="0" iyy="2.1838506666667e-05" iyz="0" izz="2.2453333333333e-05" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/left_upper_crank.STL" />
+      </geometry>
+      <material name="left_upper_crank_color">
+        <color rgba="0.03 0.63 0.60 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="left_upper_motor" type="continuous">
+    <parent link="left_knee_link" />
+    <child link="left_upper_crank" />
+    <origin xyz="-0.003 -0.043 -0.129" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+  </joint>
+  <link name="left_upper_swivel">
+    <inertial>
+      <mass value="0.001" />
+      <inertia ixx="1e-8" iyy="1e-8" izz="1e-8" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="left_upper_swing_x" type="continuous">
+    <parent link="left_upper_crank" />
+    <child link="left_upper_swivel" />
+    <origin xyz="-0.055 -0.01 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+  </joint>
+  <link name="left_upper_rod">
+    <inertial>
+      <origin xyz="0.0015 0.00775 -0.13834" />
+      <mass value="0.119" />
+      <inertia ixx="0.00076259251013939" ixy="-4.6047655202338e-07" ixz="8.2196549944406e-06" iyy="0.00076030250578121" iyz="4.2468217471276e-05" izz="4.6102533460608e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0.0015 0.00775 -0.13834" rpy="0 3.0845934049214 1.3796118671979" />
+      <geometry>
+        <cylinder radius="0.006" length="0.27713006404936" />
+      </geometry>
+      <material name="left_upper_rod_color">
+        <color rgba="0.03 0.63 0.60 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="left_upper_swing_y" type="continuous">
+    <parent link="left_upper_swivel" />
+    <child link="left_upper_rod" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="left_upper_rod_tip">
+    <inertial>
+      <mass value="0" />
+      <inertia ixx="0" iyy="0" izz="0" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="left_upper_rod_tip_fixed" type="fixed">
+    <parent link="left_upper_rod" />
+    <child link="left_upper_rod_tip" />
+    <origin xyz="0.003 0.0155 -0.27668" rpy="0 0 0" />
+  </joint>
+  <link name="left_upper_foot_tip">
+    <inertial>
+      <mass value="0" />
+      <inertia ixx="0" iyy="0" izz="0" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="left_upper_foot_tip_fixed" type="fixed">
+    <parent link="left_ankle_roll_link" />
+    <child link="left_upper_foot_tip" />
+    <origin xyz="-0.055 -0.0375 0" rpy="0 0 0" />
+  </joint>
+  <link name="left_lower_crank">
+    <inertial>
+      <origin xyz="-0.0275 0.005 0" />
+      <mass value="0.08" />
+      <inertia ixx="3.8548266666667e-06" ixy="3.3815466666667e-06" ixz="0" iyy="2.1838506666667e-05" iyz="0" izz="2.2453333333333e-05" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/left_lower_crank.STL" />
+      </geometry>
+      <material name="left_lower_crank_color">
+        <color rgba="0.98 0.40 0.08 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="left_lower_motor" type="continuous">
+    <parent link="left_knee_link" />
+    <child link="left_lower_crank" />
+    <origin xyz="-0.006 0.043 -0.242" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="left_lower_swivel">
+    <inertial>
+      <mass value="0.001" />
+      <inertia ixx="1e-8" iyy="1e-8" izz="1e-8" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="left_lower_swing_x" type="continuous">
+    <parent link="left_lower_crank" />
+    <child link="left_lower_swivel" />
+    <origin xyz="-0.055 0.01 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+  </joint>
+  <link name="left_lower_rod">
+    <inertial>
+      <origin xyz="0.003 -0.00775 -0.08184" />
+      <mass value="0.119" />
+      <inertia ixx="0.00026913373241123" ixy="9.1857018487307e-07" ixz="9.7001011522596e-06" iyy="0.00026711633498908" iyz="-2.5058594643337e-05" izz="4.8705485330235e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0.003 -0.00775 -0.08184" rpy="0 3.0403952314942 -1.2014626691213" />
+      <geometry>
+        <cylinder radius="0.006" length="0.16452170799016" />
+      </geometry>
+      <material name="left_lower_rod_color">
+        <color rgba="0.98 0.40 0.08 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="left_lower_swing_y" type="continuous">
+    <parent link="left_lower_swivel" />
+    <child link="left_lower_rod" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="left_lower_rod_tip">
+    <inertial>
+      <mass value="0" />
+      <inertia ixx="0" iyy="0" izz="0" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="left_lower_rod_tip_fixed" type="fixed">
+    <parent link="left_lower_rod" />
+    <child link="left_lower_rod_tip" />
+    <origin xyz="0.006 -0.0155 -0.16368" rpy="0 0 0" />
+  </joint>
+  <link name="left_lower_foot_tip">
+    <inertial>
+      <mass value="0" />
+      <inertia ixx="0" iyy="0" izz="0" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="left_lower_foot_tip_fixed" type="fixed">
+    <parent link="left_ankle_roll_link" />
+    <child link="left_lower_foot_tip" />
+    <origin xyz="-0.055 0.0375 0" rpy="0 0 0" />
+  </joint>
+</robot>
